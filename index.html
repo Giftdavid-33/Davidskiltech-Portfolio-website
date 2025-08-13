@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davidskiltech Expert - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-heading {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .menu-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .links {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .links:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .intro {
+            position: relative;
+            z-index: 1;
+        }
+
+        .greet-heading {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .my-heading {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .sub-heading {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .intro-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .common-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .common-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .ghost-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .ghost-btn:hover {
+            background: white;
+            color: #2c3e50;
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .my-heading.text-center {
+            font-size: 2.5rem;
+            color: #2c3e50;
+        }
+
+        .my-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .my-col {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .my-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .my-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .port-card .image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .port-card .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .port-card:hover .image img {
+            transform: scale(1.05);
+        }
+
+        .port-card {
+            padding: 0 0 1.5rem 0;
+        }
+
+        .port-card h3, .port-card p {
+            padding: 0 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .blue-text {
+            color: #3498db;
+        }
+
+        .small-para {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 5%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+
+        .lead-para {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .services .my-card {
+            padding: 2rem;
+            text-align: center;
+            height: 100%;
+        }
+
+        .icon {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .services .greet-heading {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .services .small-para {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 5%;
+            background: #f8f9fa;
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .contact-form-container,
+        .contact-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form-container h1,
+        .contact-details h1 {
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-controls {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-controls:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-btn {
+            margin-top: 1rem;
+        }
+
+        .details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-heading {
+            color: #3498db;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+            font-weight: normal;
+            opacity: 0.8;
+        }
+
+        .footer-menu-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links:hover {
+            color: #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .menu.active {
+                display: block;
+            }
+
+            .menu-list {
+                flex-direction: column;
+                padding: 1rem 5%;
+                gap: 1rem;
+            }
+
+            .my-heading {
+                font-size: 2.5rem;
+            }
+
+            .navbar {
+                padding: 1rem 3%;
+            }
+
+            .hero,
+            .portfolio,
+            .about,
+            .services,
+            .contact {
+                padding-left: 3%;
+                padding-right: 3%;
+            }
+
+            .my-row {
+                flex-direction: column;
+            }
+
+            .about {
+                text-align: center;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .intro-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar header section -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <h2 class="logo-heading">Davidskiltech Expert</h2>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars hamburger-icon"></i>
+                <i class="fas fa-times cross-icon"></i>
+            </div>
+            <div class="menu">
+                <ul class="menu-list">
+                    <li class="menu-list-items">
+                        <a class="links" href="#home">Home</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#about">About</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#services">Services</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#contact">Contact Me</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main hero banner -->
+    <section id="home" class="hero">
+        <div class="intro">
+            <div class="headings">
+                <h3 class="greet-heading">Hello, I'm</h3>
+                <h1 class="my-heading">Davidskiltech Expert</h1>
+                <h4 class="sub-heading">A Computer Hardware & Software Engineer with 4 years of Experience.</h4>
+            </div>
+            <div class="intro-buttons">
+                <button class="btn common-btn">Hire Me</button>
+                <button class="btn ghost-btn">Get Resume</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-heading">
+            <h1 class="my-heading text-center">Featured Portfolio</h1>
+        </div>
+        <div class="portfolio-content">
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #e74c3c, #f39c12);">
+                                <i class="fas fa-paint-brush" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Web Design</h3>
+                        <p class="small-para blue-text">UI/UX Design & Prototyping</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #3498db, #2ecc71);">
+                                <i class="fas fa-code" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Web Development</h3>
+                        <p class="small-para blue-text">Full-Stack Development</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #9b59b6, #e91e63);">
+                                <i class="fas fa-chart-line" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">SEO</h3>
+                        <p class="small-para blue-text">Search Engine Optimization</p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #1abc9c, #16a085);">
+                                <i class="fas fa-pen-fancy" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Content Writing</h3>
+                        <p class="small-para blue-text">Technical & Creative Writing</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #34495e, #2c3e50);">
+                                <i class="fab fa-wordpress" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">WordPress Dev</h3>
+                        <p class="small-para blue-text">Custom Themes & Plugins</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f39c12, #e67e22);">
+                                <i class="fas fa-video" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Video Editing</h3>
+                        <p class="small-para blue-text">Professional Video Production</p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #8e44ad, #3498db);">
+                                <i class="fas fa-palette" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Graphic Design</h3>
+                        <p class="small-para blue-text">Brand Identity & Visual Design</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #27ae60, #2ecc71);">
+                                <i class="fas fa-laptop-code" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Software Development</h3>
+                        <p class="small-para blue-text">Desktop & Mobile Applications</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #e67e22, #f39c12);">
+                                <i class="fas fa-tools" style="font-size: 3rem;"></i>
+                            </div>
+                        </div>
+                        <h3 class="greet-heading blue-text">Computer Accessories</h3>
+                        <p class="small-para blue-text">Hardware Sales & Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-text">
+            <h1 class="my-heading">About Me</h1>
+            <p class="lead-para">
+                I am Mfon David, a passionate Computer Hardware & Software Engineer with 4 years of experience 
+                specializing in comprehensive technology solutions. My expertise spans across web development, 
+                software engineering, graphic design, and computer hardware support.
+            </p>
+            <p>
+                My technical skills encompass modern web technologies including HTML5, CSS3, JavaScript, React, 
+                Node.js, Python, and various frameworks. I'm also proficient in graphic design software like 
+                Adobe Creative Suite, video editing tools, and hardware troubleshooting.
+            </p>
+            <p>
+                Based in Lagos, Nigeria, I provide both local and remote services, helping businesses and 
+                individuals transform their digital presence through innovative technology solutions. Whether 
+                it's developing a custom software application, designing compelling graphics, or providing 
+                computer hardware support, I deliver quality results that exceed expectations.
+            </p>
+        </div>
+        <div class="about-image">
+            <div style="width: 100%; height: 400px; border-radius: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-heading">
+            <h1 class="my-heading text-center">My Services</h1>
+        </div>
+        <div class="services-content">
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Web Design</h3>
+                        <p class="small-para">
+                            Creating stunning, user-friendly web interfaces using modern design principles. 
+                            I specialize in responsive design, user experience optimization, and converting 
+                            ideas into pixel-perfect websites that engage and convert visitors.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Web Development</h3>
+                        <p class="small-para">
+                            Building robust, scalable web applications using cutting-edge technologies. 
+                            From frontend frameworks to backend services, I deliver complete full-stack 
+                            solutions that are fast, secure, and maintainable.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">SEO Optimization</h3>
+                        <p class="small-para">
+                            Implementing comprehensive SEO strategies to improve search engine rankings 
+                            and organic traffic. I optimize website structure, content, and performance 
+                            to ensure maximum visibility in search results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Content Writing</h3>
+                        <p class="small-para">
+                            Creating compelling, SEO-optimized content that resonates with target audiences. 
+                            From technical documentation to marketing copy, I help businesses communicate 
+                            their message effectively across all digital platforms.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fab fa-wordpress-simple"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">WordPress Development</h3>
+                        <p class="small-para">
+                            Developing custom WordPress themes, plugins, and complete content management 
+                            systems. I create easy-to-manage websites that empower businesses to control 
+                            their online presence efficiently.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Video Editing</h3>
+                        <p class="small-para">
+                            Professional video editing services for promotional content, tutorials, 
+                            documentaries, and social media. I create compelling visual stories that 
+                            engage audiences and drive results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Graphic Design</h3>
+                        <p class="small-para">
+                            Creating impactful visual designs including logos, branding materials, 
+                            marketing collateral, and digital graphics. I help businesses establish 
+                            a strong visual identity that stands out in the market.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Software Development</h3>
+                        <p class="small-para">
+                            Developing custom software solutions including desktop applications, 
+                            mobile apps, and enterprise systems. I use modern programming languages 
+                            and frameworks to build efficient, scalable software.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Computer Accessories</h3>
+                        <p class="small-para">
+                            Providing sales and support for all kinds of computer accessories, hardware 
+                            components, and peripherals. I offer expert advice on hardware selection, 
+                            installation, and maintenance services.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact me section -->
+    <section class="contact" id="contact">
+        <div class="contact-heading">
+            <h1 class="my-heading text-center">Contact Me</h1>
+        </div>
+        <div class="contact-content">
+            <div class="contact-form-container">
+                <h1 class="greet-heading">Get In Touch</h1>
+                <form class="contact-form">
+                    <input class="form-controls" type="text" placeholder="Your Name" required>
+                    <input class="form-controls" type="email" placeholder="Your Email" required>
+                    <input class="form-controls" type="tel" placeholder="Your Phone">
+                    <textarea class="form-controls" placeholder="Write your message" name="message" cols="30" rows="6" required></textarea>
+                    <input class="form-btn btn common-btn" type="submit" value="Send Message">
+                </form>
+            </div>
+            <div class="contact-details">
+                <h1 class="greet-heading">My Contact Details</h1>
+                <div class="details">
+                    <h5 class="contact-heading">EMAIL</h5>
+                    <p class="contact-text">officialmfondavid@gmail.com</p>
+                </div>
+                <div class="details">
+                    <h5 class="contact-heading">PHONE</h5>
+                    <p class="contact-text">+234 902 703 7972</p>
+                </div>
+                <div class="details">
+                    <h5 class="contact-heading">LOCATION</h5>
+                    <p class="contact-text">Level 4 Suite 3B, Dominion Plaza</p>
+                    <p class="contact-text">Igbo Efon Lekki Ajah Express Way, Lagos, Nigeria</p>
+                    <p class="contact-text">Available for remote work worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer class="footer">
+        <div class="footer-content text-center">
+            <h4>
+                © 2025 Davidskiltech Expert. All rights reserved.
+        </h4>
+        <div class="social-links">
+            <div class="footer-menu">
+                <ul class="footer-menu-list">
+                    <li class="footer-list-items">
+                        <a class="footer-links" href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </li>
+                    <li class="footer-list-items">
+                        <a class="footer-links" href="https://x.com/home">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </li>
+                    <li class="footer-list-items">
+                        <a class="footer-links" href="https://www.instagram.com/humbledavid_33/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </li>
+                    <li class="footer-list-items">
+                        <a class="footer-links" href="https://www.linkedin.com/in/mfon-david-369a2835b/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+    integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+    </script>
+<script src="script.js"></script>
+</body>
+
+</html>
